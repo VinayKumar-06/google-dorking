@@ -75,6 +75,14 @@ node skills/google-dorking/scripts/query.mjs topic "హంపి" --context "క
 
 Repeat with English spellings and compare the sources. An empty result in one language does not establish that a claim is false.
 
+### 8. Museum collection
+
+```sh
+node skills/google-dorking/scripts/query.mjs topic "The Starry Night" --site moma.org --context "472.1941"
+```
+
+Ask: *Which museum holds "The Starry Night" and what is its official catalogue (object) number?* Verify the object number (`472.1941`) directly on the museum's public collection record page rather than relying on secondary blogs or reproductions.
+
 ## Ask for a verifiable answer
 
 > Give me the finding, publisher, direct link and relevant date. Include the PDF page or image caption if applicable. Separate confirmed details from unresolved questions. If you cannot open a source, give me the search link and explain what remains unverified.
