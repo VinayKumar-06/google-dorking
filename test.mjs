@@ -14,6 +14,14 @@ for (const [mode,suffix] of Object.entries({person:' biography',photo:' credits'
 for (const args of [[''],['a" OR b'],['a','--site','x.org/path'],['a','--after','2025-02-29'],['a','--after','2025-01-01','--before','2024-01-01'],['a','--unknown']])
   test('reject '+JSON.stringify(args),()=>assert.equal(run('topic',...args).status,1));
 
+test('normalizes full-width Latin characters and collapses repeated spaces', () => {
+  const r = run('topic', '  \uFF27\uFF41\uFF52\uFF44\uFF45\uFF4E   \uFF33\uFF54\uFF55\uFF44\uFF59  ');
+  assert.equal(r.status, 0);
+  const { query, url } = JSON.parse(r.stdout);
+  assert.equal(query, '"Garden Study"');
+  assert.equal(new URL(url).searchParams.get('q'), query);
+});
+
 import { readFileSync } from 'node:fs';
 const examples = [
   ['document', 'annual report', '--site', 'isro.gov.in'],
